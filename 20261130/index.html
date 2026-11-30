@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日日语 · 2026年11月30日 · N3~N2 复习巩固</title>
+<style>
+  :root {
+    --teal: #2f7d6d;
+    --teal-dark: #22604f;
+    --teal-light: #e9f6f2;
+    --gold: #c9932f;
+    --ink: #26312e;
+    --muted: #74837f;
+    --bg: #f4f8f7;
+    --card: #ffffff;
+    --border: #e0ece9;
+    --green: #3d8f6a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Yu Gothic", "Meiryo", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    padding-bottom: 60px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+
+  header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 65%, #4a9c88 100%);
+    color: #fff;
+    padding: 42px 0 34px;
+    border-radius: 0 0 26px 26px;
+    box-shadow: 0 6px 24px rgba(34, 96, 79, .25);
+  }
+  header .date-line { font-size: 14px; opacity: .85; letter-spacing: 2px; }
+  header h1 { font-size: 30px; font-weight: 700; margin: 8px 0 6px; }
+  header .sub { font-size: 15px; opacity: .95; }
+  .badges { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 999px;
+    padding: 4px 14px;
+    font-size: 13px;
+  }
+
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin: 26px 0 6px;
+  }
+  .chips a {
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--teal);
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all .15s;
+  }
+  .chips a:hover { background: var(--teal-light); border-color: var(--teal); transform: translateY(-1px); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 24px;
+    margin-top: 18px;
+    box-shadow: 0 2px 10px rgba(38, 49, 46, .05);
+  }
+  .card-head {
+    display: flex; align-items: center; gap: 16px;
+    padding-bottom: 14px; border-bottom: 1px dashed var(--border);
+    flex-wrap: wrap;
+  }
+  .num {
+    flex: 0 0 auto;
+    width: 42px; height: 42px; border-radius: 12px;
+    background: var(--teal-light); color: var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 17px;
+  }
+  .word-block { flex: 1 1 auto; min-width: 200px; }
+  .word { font-size: 34px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .word rt { font-size: 15px; color: var(--teal); font-weight: 500; }
+  .meta { margin-top: 6px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .meta span {
+    font-size: 13px; border-radius: 6px; padding: 2px 10px;
+    background: var(--teal-light); color: var(--teal-dark); font-weight: 600;
+  }
+  .meta span.accent { background: #fdf5e6; color: #a6751d; }
+
+  .btn-play {
+    flex: 0 0 auto;
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--teal); color: #fff;
+    border: none; border-radius: 999px;
+    padding: 9px 18px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+    font-family: inherit;
+  }
+  .btn-play:hover { background: var(--teal-dark); box-shadow: 0 3px 10px rgba(47, 125, 109, .35); }
+  .btn-play:active { transform: scale(.96); }
+  .btn-play.playing { background: var(--gold); }
+  .btn-play svg { width: 15px; height: 15px; fill: currentColor; }
+
+  .meaning { margin-top: 14px; font-size: 16px; font-weight: 600; color: var(--teal-dark); }
+
+  .examples { margin-top: 14px; display: grid; gap: 12px; }
+  .example {
+    background: #f7fbfa;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .ex-head { display: flex; align-items: flex-start; gap: 10px; }
+  .btn-mini {
+    flex: 0 0 auto;
+    width: 30px; height: 30px; border-radius: 50%;
+    border: none; background: var(--teal); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer; transition: all .15s; margin-top: 2px;
+  }
+  .btn-mini:hover { background: var(--teal-dark); }
+  .btn-mini.playing { background: var(--gold); }
+  .btn-mini svg { width: 12px; height: 12px; fill: currentColor; }
+  .ex-jp { font-size: 17px; font-weight: 600; }
+  .ex-kana { font-size: 14px; color: var(--teal); margin-top: 6px; margin-left: 40px; }
+  .ex-cn { font-size: 14px; color: var(--muted); margin-top: 3px; margin-left: 40px; }
+
+  footer {
+    margin-top: 34px; text-align: center;
+    color: var(--muted); font-size: 13px;
+  }
+  footer .tip { background: var(--teal-light); border-radius: 12px; padding: 12px 18px; color: var(--teal-dark); display: inline-block; text-align: left; }
+  @media (max-width: 560px) {
+    .word { font-size: 28px; }
+    .ex-kana, .ex-cn { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="date-line">毎日日本語 ／ DAILY JAPANESE</div>
+    <h1>2026年11月30日 · 单词复习</h1>
+    <div class="sub">中级 N3～N2 水平 · 10 个实用单词 · 主题：注视观察 × 用力牵引 × 失误丢弃 × 拥挤满员 × 设施设备 × 商讨研究 × 身心艰难 × 心怀感激 × 清爽宜人 × 一如既往</div>
+    <div class="badges">
+      <span class="badge">名词 × 3</span>
+      <span class="badge">动词 × 3</span>
+      <span class="badge">形容词 × 2</span>
+      <span class="badge">形容动词 × 1</span>
+      <span class="badge">副词 × 1</span>
+      <span class="badge">配音：已生成 mp3，点击即播</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <nav class="chips">
+    <a href="#w01">① 見つめる</a>
+    <a href="#w02">② 引っ張る</a>
+    <a href="#w03">③ 落とす</a>
+    <a href="#w04">④ 満員</a>
+    <a href="#w05">⑤ 設備</a>
+    <a href="#w06">⑥ 検討</a>
+    <a href="#w07">⑦ 苦しい</a>
+    <a href="#w08">⑧ ありがたい</a>
+    <a href="#w09">⑨ 爽やか</a>
+    <a href="#w10">⑩ 相変わらず</a>
+  </nav>
+
+  <!-- 01 見つめる -->
+  <section class="card" id="w01">
+    <div class="card-head">
+      <div class="num">01</div>
+      <div class="word-block">
+        <div class="word"><ruby>見つめる<rt>みつめる</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ③</span><span>动词・一段（他动）</span></div>
+      </div>
+      <button class="btn-play" data-src="w01.mp3" data-text="見つめる"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">注视；凝视；盯着看（长时间把视线集中在某处）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w01_e1.mp3" data-text="彼は星空をじっと見つめていた。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">彼は星空をじっと見つめていた。</div>
+        </div>
+        <div class="ex-kana">かれは ほしぞらを じっと みつめて いた。</div>
+        <div class="ex-cn">他目不转睛地凝视着星空。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w01_e2.mp3" data-text="相手の目を見つめて話すのは、自信がある証拠だ。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">相手の目を見つめて話すのは、自信がある証拠だ。</div>
+        </div>
+        <div class="ex-kana">あいての めを みつめて はなすのは、じしんが ある しょうこ だ。</div>
+        <div class="ex-cn">注视着对方的眼睛说话，是有自信的证据。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 引っ張る -->
+  <section class="card" id="w02">
+    <div class="card-head">
+      <div class="num">02</div>
+      <div class="word-block">
+        <div class="word"><ruby>引っ張る<rt>ひっぱる</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ③</span><span>动词・五段（他动）</span></div>
+      </div>
+      <button class="btn-play" data-src="w02.mp3" data-text="引っ張る"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">拉；拽；牵；（引申）带领、带动（大家）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w02_e1.mp3" data-text="このひもを強く引っ張ると、ベルが鳴ります。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">このひもを強く引っ張ると、ベルが鳴ります。</div>
+        </div>
+        <div class="ex-kana">この ひもを つよく ひっぱると、ベルが なります。</div>
+        <div class="ex-cn">用力拉这根绳子，铃就会响。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w02_e2.mp3" data-text="彼はいつもみんなを引っ張っていくリーダーだ。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">彼はいつもみんなを引っ張っていくリーダーだ。</div>
+        </div>
+        <div class="ex-kana">かれは いつも みんなを ひっぱって いく リーダー だ。</div>
+        <div class="ex-cn">他总是带领大家前进的领导者。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 落とす -->
+  <section class="card" id="w03">
+    <div class="card-head">
+      <div class="num">03</div>
+      <div class="word-block">
+        <div class="word"><ruby>落とす<rt>おとす</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ②</span><span>动词・五段（他动）</span></div>
+      </div>
+      <button class="btn-play" data-src="w03.mp3" data-text="落とす"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">使掉落；弄丢；降低；（成绩、水平）下降</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w03_e1.mp3" data-text="電車の中で財布を落としてしまった。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">電車の中で財布を落としてしまった。</div>
+        </div>
+        <div class="ex-kana">でんしゃの なかで さいふを おとして しまった。</div>
+        <div class="ex-cn">在电车里把钱包弄丢了。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w03_e2.mp3" data-text="気をつけて、コップを落とさないでください。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">気をつけて、コップを落とさないでください。</div>
+        </div>
+        <div class="ex-kana">きを つけて、コップを おとさないで ください。</div>
+        <div class="ex-cn">小心点，别把杯子弄掉了。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 満員 -->
+  <section class="card" id="w04">
+    <div class="card-head">
+      <div class="num">04</div>
+      <div class="word-block">
+        <div class="word"><ruby>満員<rt>まんいん</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ⓪</span><span>名词</span></div>
+      </div>
+      <button class="btn-play" data-src="w04.mp3" data-text="満員"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">满员；满座；挤满（人已坐满、站满）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w04_e1.mp3" data-text="朝の電車はいつも満員で、身動きができない。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">朝の電車はいつも満員で、身動きができない。</div>
+        </div>
+        <div class="ex-kana">あさの でんしゃは いつも まんいんで、みうごきが できない。</div>
+        <div class="ex-cn">早上的电车总是满员，动弹不得。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w04_e2.mp3" data-text="会場は満員で、入り口にも人があふれていた。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">会場は満員で、入り口にも人があふれていた。</div>
+        </div>
+        <div class="ex-kana">かいじょうは まんいんで、いりぐちにも ひとが あふれて いた。</div>
+        <div class="ex-cn">会场满员，入口处也挤满了人。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 設備 -->
+  <section class="card" id="w05">
+    <div class="card-head">
+      <div class="num">05</div>
+      <div class="word-block">
+        <div class="word"><ruby>設備<rt>せつび</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ①</span><span>名词</span></div>
+      </div>
+      <button class="btn-play" data-src="w05.mp3" data-text="設備"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">设备；设施（为生产、生活等配备的装置）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w05_e1.mp3" data-text="この工場は最新の設備を導入している。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">この工場は最新の設備を導入している。</div>
+        </div>
+        <div class="ex-kana">この こうじょうは さいしんの せつびを どうにゅうして いる。</div>
+        <div class="ex-cn">这家工厂引进了最新的设备。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w05_e2.mp3" data-text="新しいアパートは設備が整っていて、とても住みやすい。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">新しいアパートは設備が整っていて、とても住みやすい。</div>
+        </div>
+        <div class="ex-kana">あたらしい アパートは せつびが ととのって いて、とても すみやすい。</div>
+        <div class="ex-cn">新公寓设备齐全，非常适合居住。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 検討 -->
+  <section class="card" id="w06">
+    <div class="card-head">
+      <div class="num">06</div>
+      <div class="word-block">
+        <div class="word"><ruby>検討<rt>けんとう</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ⓪</span><span>名词・サ变</span></div>
+      </div>
+      <button class="btn-play" data-src="w06.mp3" data-text="検討"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">讨论；研究；探讨（对方案、问题加以比较考量）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w06_e1.mp3" data-text="その案について、社内でよく検討してから返事をします。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">その案について、社内でよく検討してから返事をします。</div>
+        </div>
+        <div class="ex-kana">その あんに ついて、しゃないで よく けんとうして から へんじを します。</div>
+        <div class="ex-cn">关于那个方案，公司内部充分研究后再答复。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w06_e2.mp3" data-text="ご提案の件は、前向きに検討させていただきます。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">ご提案の件は、前向きに検討させていただきます。</div>
+        </div>
+        <div class="ex-kana">ごていあんの けんは、まえむきに けんとう させて いただきます。</div>
+        <div class="ex-cn">关于您的提案，我们会积极考虑。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 苦しい -->
+  <section class="card" id="w07">
+    <div class="card-head">
+      <div class="num">07</div>
+      <div class="word-block">
+        <div class="word"><ruby>苦しい<rt>くるしい</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ③</span><span>形容词（い）</span></div>
+      </div>
+      <button class="btn-play" data-src="w07.mp3" data-text="苦しい"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">痛苦的；难受的；（生活、处境）艰难的；勉强的</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w07_e1.mp3" data-text="毎日残業続きで、体がとても苦しい。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">毎日残業続きで、体がとても苦しい。</div>
+        </div>
+        <div class="ex-kana">まいにち ざんぎょう つづきで、からだが とても くるしい。</div>
+        <div class="ex-cn">每天接连加班，身体非常难受。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w07_e2.mp3" data-text="苦しいときこそ、家族の支えが力になる。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">苦しいときこそ、家族の支えが力になる。</div>
+        </div>
+        <div class="ex-kana">くるしい ときこそ、かぞくの ささえが ちからに なる。</div>
+        <div class="ex-cn">正是艰难的时候，家人的支持才成为力量。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 ありがたい -->
+  <section class="card" id="w08">
+    <div class="card-head">
+      <div class="num">08</div>
+      <div class="word-block">
+        <div class="word"><ruby>ありがたい<rt>ありがたい</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ④</span><span>形容词（い）</span></div>
+      </div>
+      <button class="btn-play" data-src="w08.mp3" data-text="ありがたい"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">难得的；值得感激的；令人高兴的；难能可贵的</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w08_e1.mp3" data-text="雨の日に駅まで車で送ってもらえて、本当にありがたかった。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">雨の日に駅まで車で送ってもらえて、本当にありがたかった。</div>
+        </div>
+        <div class="ex-kana">あめの ひに えきまで くるまで おくって もらえて、ほんとうに ありがたかった。</div>
+        <div class="ex-cn">下雨天有人开车送我到车站，真是非常感谢。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w08_e2.mp3" data-text="忙しいときに手伝ってもらえるのは、ありがたいことだ。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">忙しいときに手伝ってもらえるのは、ありがたいことだ。</div>
+        </div>
+        <div class="ex-kana">いそがしい ときに てつだって もらえるのは、ありがたい こと だ。</div>
+        <div class="ex-cn">忙碌时有人帮忙，是件值得感激的事。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 爽やか -->
+  <section class="card" id="w09">
+    <div class="card-head">
+      <div class="num">09</div>
+      <div class="word-block">
+        <div class="word"><ruby>爽やか<rt>さわやか</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ②</span><span>形容动词（な）</span></div>
+      </div>
+      <button class="btn-play" data-src="w09.mp3" data-text="爽やか"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">清爽的；爽快的；（天气、空气）宜人的；（态度、笑容）爽朗的</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w09_e1.mp3" data-text="秋の朝は空気が爽やかで、散歩が気持ちいい。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">秋の朝は空気が爽やかで、散歩が気持ちいい。</div>
+        </div>
+        <div class="ex-kana">あきの あさは くうきが さわやかで、さんぽが きもちいい。</div>
+        <div class="ex-cn">秋天的早晨空气清爽，散步很舒服。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w09_e2.mp3" data-text="彼の爽やかな笑顔を見ると、こちらまで明るい気分になる。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">彼の爽やかな笑顔を見ると、こちらまで明るい気分になる。</div>
+        </div>
+        <div class="ex-kana">かれの さわやかな えがおを みると、こちらまで あかるい きぶんに なる。</div>
+        <div class="ex-cn">看到他爽朗的笑容，连我也变得开朗起来。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 相変わらず -->
+  <section class="card" id="w10">
+    <div class="card-head">
+      <div class="num">10</div>
+      <div class="word-block">
+        <div class="word"><ruby>相変わらず<rt>あいかわらず</rt></ruby></div>
+        <div class="meta"><span class="accent">音调 ⓪</span><span>副词</span></div>
+      </div>
+      <button class="btn-play" data-src="w10.mp3" data-text="相変わらず"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>朗读</button>
+    </div>
+    <div class="meaning">照旧；依旧；一如往常（和以前一样，没有变化）</div>
+    <div class="examples">
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w10_e1.mp3" data-text="久しぶりに会ったが、彼は相変わらず元気だった。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">久しぶりに会ったが、彼は相変わらず元気だった。</div>
+        </div>
+        <div class="ex-kana">ひさしぶりに あったが、かれは あいかわらず げんき だった。</div>
+        <div class="ex-cn">好久不见，他还是那么精神。</div>
+      </div>
+      <div class="example">
+        <div class="ex-head">
+          <button class="btn-mini" data-src="w10_e2.mp3" data-text="祖母は八十歳を過ぎても、相変わらず毎日畑に出ている。" title="播放例句"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="ex-jp">祖母は八十歳を過ぎても、相変わらず毎日畑に出ている。</div>
+        </div>
+        <div class="ex-kana">そぼは はちじゅっさいを すぎても、あいかわらず まいにち はたけに でて いる。</div>
+        <div class="ex-cn">祖母虽然过了八十岁，还是每天照旧下地干活。</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="tip">
+      学习小贴士：先点「朗读」听单词读音并跟读 2 遍，再逐句听例句，最后遮住中文自测翻译。<br>
+      「見つめる・引っ張る・落とす」都是常用动作动词，注意都是他动词；「満員・設備・検討」是生活与工作高频名词，其中「検討」是商务邮件常用词；「苦しい・ありがたい」是表达身心状态的形容词；「爽やか」常形容天气、空气和人的笑容；「相変わらず」用于久别重逢时的寒暄。<br>
+      固定搭配：「目を見つめる」（注视眼睛）、「人を引っ張る」（带领大家）、「足元をすくわれる」等含「引っ張る」的惯用表达需另行积累；「ご検討ください」是商务场合的礼貌说法；「ありがたいことに」表示“值得庆幸的是”；「相変わらず」后接正面或中性评价时语感亲切，若后接抱怨则带轻微调侃意味。
+    </div>
+    <p style="margin-top:12px">每日日语 · 20261130 · 音频由 edge-tts（ja-JP-NanamiNeural）生成 · 若音频无法播放，将自动切换浏览器语音朗读</p>
+  </footer>
+
+</div>
+
+<script>
+  let currentAudio = null;
+  let currentBtn = null;
+
+  function resetBtn(btn) {
+    if (!btn) return;
+    btn.classList.remove('playing');
+  }
+
+  function speakFallback(text, btn) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP';
+    u.rate = 0.95;
+    if (btn) {
+      u.onend = function () { resetBtn(btn); };
+      u.onerror = function () { resetBtn(btn); };
+    }
+    window.speechSynthesis.speak(u);
+  }
+
+  function play(src, text, btn) {
+    if (currentBtn && currentBtn !== btn) resetBtn(currentBtn);
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+
+    currentBtn = btn;
+    if (btn) btn.classList.add('playing');
+
+    const a = new Audio(src);
+    currentAudio = a;
+    a.onended = function () { resetBtn(btn); };
+    a.onerror = function () {
+      speakFallback(text, btn);
+    };
+    a.play().catch(function () { speakFallback(text, btn); });
+  }
+
+  document.addEventListener('click', function (e) {
+    const btn = e.target.closest('button[data-src]');
+    if (!btn) return;
+    play(btn.getAttribute('data-src'), btn.getAttribute('data-text'), btn);
+  });
+</script>
+
+</body>
+</html>
