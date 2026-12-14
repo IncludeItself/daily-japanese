@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日の日本語｜2026年12月14日</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#2b2b33;
+    --sub:#7a7684;
+    --line:#e8e3d9;
+    --accent:#c4553b;
+    --accent-soft:#fdf1ec;
+    --blue:#3f6f8f;
+    --blue-soft:#eef4f8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 12% 0%, #fff7ee 0%, rgba(255,247,238,0) 45%),
+      radial-gradient(circle at 88% 8%, #eef4f8 0%, rgba(238,244,248,0) 42%),
+      var(--bg);
+    color:var(--ink);
+    font-family:"Hiragino Sans","Yu Gothic","Meiryo","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.7;
+    padding:0 16px 64px;
+  }
+  .wrap{max-width:880px;margin:0 auto}
+  header{
+    padding:56px 8px 28px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:28px;
+  }
+  .kicker{
+    font-size:13px;letter-spacing:.28em;color:var(--accent);
+    font-weight:700;text-transform:uppercase;margin-bottom:12px;
+  }
+  h1{margin:0 0 10px;font-size:34px;letter-spacing:.04em;font-weight:700}
+  .meta{font-size:14px;color:var(--sub)}
+  .meta span{margin-right:14px}
+  .tip{
+    margin:26px 0 0;font-size:13.5px;color:var(--sub);
+    background:#fff;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:26px 26px 22px;
+    margin-bottom:22px;
+    box-shadow:0 2px 10px rgba(60,50,30,.045);
+  }
+  .head{display:flex;align-items:flex-start;gap:16px}
+  .num{
+    flex:0 0 auto;
+    width:36px;height:36px;border-radius:50%;
+    background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:700;margin-top:6px;
+  }
+  .title-area{flex:1 1 auto;min-width:0}
+  .word{font-size:30px;font-weight:700;letter-spacing:.03em;line-height:1.3}
+  .kana{font-size:15px;color:var(--sub);margin-top:2px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .tag{
+    font-size:12px;padding:3px 10px;border-radius:999px;
+    background:#f4f1ea;color:#6d6759;white-space:nowrap;
+  }
+  .tag.pos{background:var(--blue-soft);color:var(--blue)}
+  .tag.pitch{background:#f1f0fb;color:#5d5a9c}
+  .meaning{
+    margin:14px 0 0;font-size:16px;font-weight:600;color:#3a3a44;
+  }
+  .play{
+    flex:0 0 auto;
+    border:1px solid var(--line);background:#fff;color:var(--accent);
+    width:44px;height:44px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;transition:all .18s;margin-top:2px;
+  }
+  .play:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .play.playing{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .play svg{width:17px;height:17px;fill:currentColor}
+  .examples{margin:20px 0 0;padding:0;list-style:none;border-top:1px dashed var(--line);padding-top:16px}
+  .ex{display:flex;gap:12px;align-items:flex-start;padding:10px 0}
+  .ex + .ex{border-top:1px dotted #f0ece4}
+  .ex-body{flex:1 1 auto;min-width:0}
+  .ex-jp{font-size:16.5px;letter-spacing:.01em}
+  .ex-kana{font-size:13px;color:var(--sub);margin-top:3px}
+  .ex-cn{font-size:13.5px;color:#5f5b66;margin-top:4px}
+  .play.small{width:34px;height:34px;margin-top:2px}
+  .play.small svg{width:13px;height:13px}
+  footer{
+    margin-top:34px;text-align:center;font-size:12.5px;color:var(--sub);
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+  @media (max-width:520px){
+    header{padding-top:38px}
+    h1{font-size:26px}
+    .card{padding:20px 18px 18px;border-radius:14px}
+    .word{font-size:25px}
+    .meaning{font-size:15px}
+    .ex-jp{font-size:15.5px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Daily Japanese · N3–N2</div>
+    <h1>今日の日本語 10語</h1>
+    <div class="meta">
+      <span>2026年12月14日</span>
+      <span>复习巩固</span>
+      <span>音频：Nanami（ja-JP）</span>
+    </div>
+    <p class="tip">点击单词或例句右侧的 <b>▶</b> 播放日语音频（音频文件位于同目录 <code>audio/</code> 下）。若浏览器无法读取本地音频，会自动改用系统日语语音朗读。</p>
+  </header>
+
+  <main id="list"></main>
+
+  <footer>每天 10 个词，积累比突击更可靠。 · 已学单词记录见 已学单词记录.md</footer>
+</div>
+
+<svg style="display:none">
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+  <symbol id="ic-pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></symbol>
+</svg>
+
+<script>
+const DATA = [
+  {
+    id:"01", word:"見かける", kana:"みかける", pitch:"⓪", pos:"动词・一段（他动）",
+    meaning:"看到；碰见；瞥见（无意中在某个场合看见某人或某物）",
+    ex:[
+      {jp:"昨日、駅で田中さんを見かけた。", kana:"きのう、えき で たなか さん を みかけた。", cn:"昨天在车站看到了田中先生。"},
+      {jp:"最近、この辺りでよく見かける猫がいる。", kana:"さいきん、この あたり で よく みかける ねこ が いる。", cn:"最近这一带有一只经常见到的猫。"}
+    ]
+  },
+  {
+    id:"02", word:"引き返す", kana:"ひきかえす", pitch:"③", pos:"动词・五段（自动）",
+    meaning:"折回；返回；掉头往回走（走了一段路后又按原路返回）",
+    ex:[
+      {jp:"忘れ物に気づいて、家に引き返した。", kana:"わすれもの に きづいて、いえ に ひきかえした。", cn:"发现忘带东西，又折返回了家。"},
+      {jp:"天気が急に悪くなったので、山道を引き返すことにした。", kana:"てんき が きゅう に わるく なった ので、やまみち を ひきかえす こと に した。", cn:"天气突然变坏，于是决定从山路上折返。"}
+    ]
+  },
+  {
+    id:"03", word:"張り切る", kana:"はりきる", pitch:"③", pos:"动词・五段（自动）",
+    meaning:"干劲十足；精神百倍；热情高涨地去做（有时含用力过猛之意）",
+    ex:[
+      {jp:"新しい仕事を任されて、彼は張り切っている。", kana:"あたらしい しごと を まかされて、かれ は はりきって いる。", cn:"被委派了新工作，他干劲十足。"},
+      {jp:"張り切りすぎて、週の半ばで疲れてしまった。", kana:"はりきり すぎて、しゅう の なかば で つかれて しまった。", cn:"太拼命了，才到周中就累垮了。"}
+    ]
+  },
+  {
+    id:"04", word:"手際", kana:"てぎわ", pitch:"⓪", pos:"名词",
+    meaning:"（处理事情的）手法；技巧；手法是否麻利利落",
+    ex:[
+      {jp:"彼女の料理の手際は見事だ。", kana:"かのじょ の りょうり の てぎわ は みごと だ。", cn:"她做菜的手法真是干净利落。"},
+      {jp:"手際よく準備を進めて、会議は時間どおり始まった。", kana:"てぎわ よく じゅんび を すすめて、かいぎ は じかん どおり はじまった。", cn:"准备工作做得麻利，会议按时开始了。"}
+    ]
+  },
+  {
+    id:"05", word:"割り勘", kana:"わりかん", pitch:"⓪", pos:"名词・サ变",
+    meaning:"AA制；平摊费用（各人分摊自己那份钱）",
+    ex:[
+      {jp:"今日の飲み会は割り勘にしよう。", kana:"きょう の のみかい は わりかん に しよう。", cn:"今天的聚餐就AA制吧。"},
+      {jp:"割り勘なら気軽に誘える。", kana:"わりかん なら きがる に さそえる。", cn:"要是AA制的话，就能轻松地约人。"}
+    ]
+  },
+  {
+    id:"06", word:"厄介", kana:"やっかい", pitch:"①", pos:"形容动词（な）・名词",
+    meaning:"麻烦；棘手；难对付；（也指）需要照顾、添麻烦的人",
+    ex:[
+      {jp:"この問題は思ったより厄介だ。", kana:"この もんだい は おもった より やっかい だ。", cn:"这个问题比想象的更棘手。"},
+      {jp:"厄介な客に時間を取られて、仕事が進まなかった。", kana:"やっかい な きゃく に じかん を とられて、しごと が すすまなかった。", cn:"被难缠的客人占去时间，工作没进展。"}
+    ]
+  },
+  {
+    id:"07", word:"華やか", kana:"はなやか", pitch:"②", pos:"形容动词（な）",
+    meaning:"华丽；华美；光彩照人；（气氛）热闹而富丽",
+    ex:[
+      {jp:"忘年会の会場はとても華やかだった。", kana:"ぼうねんかい の かいじょう は とても はなやか だった。", cn:"忘年会的会场非常华丽。"},
+      {jp:"華やかな衣装を着て、舞台に立った。", kana:"はなやか な いしょう を きて、ぶたい に たった。", cn:"穿着华丽的服装登上了舞台。"}
+    ]
+  },
+  {
+    id:"08", word:"情けない", kana:"なさけない", pitch:"④", pos:"形容词（い）",
+    meaning:"可悲；丢人；没出息；令人心寒（对自己或他人的窝囊感到失望）",
+    ex:[
+      {jp:"約束を忘れてしまうなんて、情けない。", kana:"やくそく を わすれて しまう なんて、なさけない。", cn:"竟然把约定忘了，真丢人。"},
+      {jp:"情けない話だが、最近やる気が出ない。", kana:"なさけない はなし だ が、さいきん やるき が でない。", cn:"说来惭愧，最近提不起干劲。"}
+    ]
+  },
+  {
+    id:"09", word:"ついでに", kana:"ついでに", pitch:"⓪", pos:"副词",
+    meaning:"顺便；顺手（做某事时趁便再做另一件事）",
+    ex:[
+      {jp:"銀行に行くついでに、郵便局にも寄ってきた。", kana:"ぎんこう に いく ついでに、ゆうびんきょく に も よって きた。", cn:"去银行的顺便，也去了趟邮局。"},
+      {jp:"掃除のついでに、古い雑誌を捨てた。", kana:"そうじ の ついでに、ふるい ざっし を すてた。", cn:"打扫时顺手把旧杂志扔了。"}
+    ]
+  },
+  {
+    id:"10", word:"てっきり", kana:"てっきり", pitch:"③", pos:"副词",
+    meaning:"（后接推测）满以为；原以为；认定（实际并非如此）",
+    ex:[
+      {jp:"てっきり彼も来ると思っていた。", kana:"てっきり かれ も くる と おもって いた。", cn:"我满以为他也会来。"},
+      {jp:"てっきり雨だと思ったら、雪だった。", kana:"てっきり あめ だ と おもったら、ゆき だった。", cn:"原以为是雨，结果下的是雪。"}
+    ]
+  }
+];
+
+const ICON_PLAY = '<svg><use href="#ic-play"></use></svg>';
+const ICON_PAUSE = '<svg><use href="#ic-pause"></use></svg>';
+
+function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+
+function buildCard(item){
+  const exHtml = item.ex.map((e,i)=>`
+    <li class="ex">
+      <button class="play small" data-src="audio/${item.id}-ex${i+1}.mp3" data-text="${esc(e.jp)}" aria-label="播放例句">${ICON_PLAY}</button>
+      <div class="ex-body">
+        <div class="ex-jp">${esc(e.jp)}</div>
+        <div class="ex-kana">${esc(e.kana)}</div>
+        <div class="ex-cn">${esc(e.cn)}</div>
+      </div>
+    </li>`).join("");
+
+  return `
+  <article class="card">
+    <div class="head">
+      <div class="num">${item.id}</div>
+      <div class="title-area">
+        <div class="word">${esc(item.word)}</div>
+        <div class="kana">${esc(item.kana)}</div>
+        <div class="tags">
+          <span class="tag pitch">音调 ${esc(item.pitch)}</span>
+          <span class="tag pos">${esc(item.pos)}</span>
+        </div>
+        <div class="meaning">${esc(item.meaning)}</div>
+      </div>
+      <button class="play" data-src="audio/${item.id}-word.mp3" data-text="${esc(item.kana)}" aria-label="播放单词">${ICON_PLAY}</button>
+    </div>
+    <ul class="examples">${exHtml}</ul>
+  </article>`;
+}
+
+document.getElementById("list").innerHTML = DATA.map(buildCard).join("");
+
+let currentAudio = null;
+let currentBtn = null;
+
+function resetBtn(btn){
+  if(!btn) return;
+  btn.classList.remove("playing");
+  btn.innerHTML = ICON_PLAY;
+}
+
+function speakFallback(text, btn){
+  if(!("speechSynthesis" in window)) return;
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "ja-JP";
+  u.rate = 0.9;
+  btn.classList.add("playing");
+  btn.innerHTML = ICON_PAUSE;
+  u.onend = () => resetBtn(btn);
+  u.onerror = () => resetBtn(btn);
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+
+document.addEventListener("click", (ev)=>{
+  const btn = ev.target.closest(".play");
+  if(!btn) return;
+
+  if(currentBtn === btn && currentAudio && !currentAudio.paused){
+    currentAudio.pause();
+    resetBtn(btn);
+    currentBtn = null;
+    currentAudio = null;
+    return;
+  }
+  if(currentAudio){ currentAudio.pause(); resetBtn(currentBtn); }
+
+  const src = btn.dataset.src;
+  const text = btn.dataset.text;
+
+  if(!currentAudio || currentAudio.dataset.src !== src){
+    currentAudio = new Audio(src);
+    currentAudio.dataset.src = src;
+    currentAudio.addEventListener("error", ()=>{ speakFallback(text, btn); currentAudio = null; });
+    currentAudio.addEventListener("ended", ()=>{ resetBtn(btn); });
+  }else{
+    currentAudio.currentTime = 0;
+  }
+
+  currentBtn = btn;
+  btn.classList.add("playing");
+  btn.innerHTML = ICON_PAUSE;
+
+  const p = currentAudio.play();
+  if(p && p.catch){
+    p.catch(()=>{ speakFallback(text, btn); });
+  }
+});
+
+// 键盘：Alt+数字 快速播放对应单词
+document.addEventListener("keydown", (e)=>{
+  if(!e.altKey) return;
+  const n = parseInt(e.key, 10);
+  if(isNaN(n)) return;
+  const idx = n === 0 ? 9 : n - 1;
+  const btns = document.querySelectorAll(".card .play:not(.small)");
+  if(btns[idx]) btns[idx].click();
+});
+</script>
+</body>
+</html>
