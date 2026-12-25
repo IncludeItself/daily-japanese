@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日日语单词复习 · 2026年12月25日</title>
+<style>
+  :root{
+    --bg1:#eef4fb; --bg2:#e7eef7;
+    --ink:#22303f; --ink2:#5b6b7c;
+    --accent:#2f6fb3; --accent-soft:#e3eefb;
+    --green:#2e8b6d; --green-soft:#e2f2ec;
+    --orange:#c96f2a; --orange-soft:#fbeee0;
+    --purple:#7a5aa8; --purple-soft:#efe8fa;
+    --card:#ffffff; --line:#dde6ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    color:var(--ink); min-height:100vh; padding:32px 16px 64px;
+  }
+  .wrap{max-width:880px;margin:0 auto;}
+  header.hero{
+    background:linear-gradient(135deg,#2f6fb3,#5aa0d8 60%,#8cc0e8);
+    border-radius:20px; padding:36px 32px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 12px 32px rgba(47,111,179,.28); margin-bottom:24px;
+  }
+  header.hero::after{
+    content:"🎄 ❄ ⛄"; position:absolute; right:22px; top:18px; letter-spacing:6px;
+    font-size:20px; opacity:.55;
+  }
+  header.hero h1{font-size:26px; letter-spacing:1px; margin-bottom:8px;}
+  header.hero .date{font-size:14px; opacity:.92;}
+  header.hero .meta{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;}
+  .chip{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    padding:5px 12px; border-radius:999px; font-size:12.5px;}
+  .progress-box{margin-top:20px;}
+  .progress-label{font-size:13px; opacity:.95; margin-bottom:8px; display:flex; justify-content:space-between;}
+  .bar{height:10px; background:rgba(255,255,255,.25); border-radius:999px; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; background:#ffe08a; border-radius:999px; transition:width .35s;}
+  .toolbar{display:flex; gap:10px; margin:0 0 22px; flex-wrap:wrap; align-items:center;}
+  button.play-all{
+    background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:12px;
+    font-size:14px; cursor:pointer; box-shadow:0 4px 12px rgba(47,111,179,.3); transition:.2s;
+  }
+  button.play-all:hover{transform:translateY(-1px);}
+  .tip{font-size:12.5px; color:var(--ink2);}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 24px; margin-bottom:18px; box-shadow:0 3px 14px rgba(34,48,63,.06);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .card:hover{box-shadow:0 8px 22px rgba(34,48,63,.12); transform:translateY(-2px);}
+  .card-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  .num{
+    font-size:13px; font-weight:700; color:#fff; background:var(--accent);
+    width:26px; height:26px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center;
+    flex:none; transform:translateY(2px);
+  }
+  .word{font-size:30px; font-weight:700; letter-spacing:1px;}
+  .word rt{font-weight:400; font-size:13px; color:var(--accent);}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .badge{font-size:12px; padding:3px 10px; border-radius:999px; font-weight:600;}
+  .b-pitch{background:var(--accent-soft); color:var(--accent);}
+  .b-pos{background:var(--green-soft); color:var(--green);}
+  .b-jlpt{background:var(--orange-soft); color:var(--orange);}
+  .meaning{margin-top:10px; font-size:16px; color:var(--ink); font-weight:600;}
+  .hint{margin-top:6px; font-size:13.5px; color:var(--ink2); line-height:1.7;}
+  .btn-play{
+    display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--accent); color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:12.5px;
+    cursor:pointer; transition:.2s; flex:none;
+  }
+  .btn-play:hover{background:var(--accent); color:#fff;}
+  .btn-play.playing{background:var(--accent); color:#fff; animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .word-row{display:flex; align-items:center; gap:12px; margin-top:14px;}
+  .ex{
+    margin-top:14px; padding:14px 16px; background:#f6f9fc; border-radius:12px;
+    border:1px solid #e7eef5;
+  }
+  .ex-top{display:flex; align-items:flex-start; gap:10px;}
+  .ex-jp{font-size:15.5px; line-height:1.9; flex:1;}
+  .ex-jp rt{font-size:11px; color:#7f93a8;}
+  .ex-kana{font-size:12.5px; color:#8ba0b4; margin-top:6px; line-height:1.6;}
+  .ex-cn{font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.7;}
+  .ex-cn::before{content:"▶ "; font-size:10px; color:#b8c6d4;}
+  .learned-row{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    display:flex; align-items:center; gap:10px;}
+  .learned-row label{font-size:13.5px; color:var(--ink2); cursor:pointer; display:flex; align-items:center; gap:8px;}
+  .learned-row input{width:17px; height:17px; accent-color:var(--green); cursor:pointer;}
+  .learned-row input:checked + span{color:var(--green); font-weight:600;}
+  footer{margin-top:34px; text-align:center; font-size:12.5px; color:#8ba0b4; line-height:1.8;}
+  @media (max-width:600px){
+    .word{font-size:24px;}
+    header.hero h1{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>今日日语单词复习 🎄 圣诞·年末年始篇</h1>
+    <div class="date">2026年12月25日（周五）· 圣诞节 · N3～N2 中级水平 · 共10词</div>
+    <div class="meta">
+      <span class="chip">🔊 配音：ja-JP-NanamiNeural（edge-tts 生成 mp3）</span>
+      <span class="chip">🖱 点击例句/单词旁的按钮即可播放</span>
+      <span class="chip">✅ 勾选"已掌握"自动保存进度</span>
+    </div>
+    <div class="progress-box">
+      <div class="progress-label"><span>学习进度</span><span id="pText">0 / 10</span></div>
+      <div class="bar"><i id="pBar"></i></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="play-all" id="playAll">▶ 顺序播放全部单词</button>
+    <span class="tip">提示：若本地 mp3 播放失败，将自动降级为浏览器语音合成朗读</span>
+  </div>
+
+  <main id="cards">
+
+    <!-- 01 帰省 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">1</span>
+        <span class="word"><ruby>帰<rt>き</rt></ruby><ruby>省<rt>せい</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">名词・サ变</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">回老家；返乡（回父母、祖辈家）</div>
+      <div class="hint">用法提示：年末年始高频词。常见搭配「実家に帰省する」「帰省ラッシュ（返乡高峰期）」。注意「帰省」专指回自己老家，不用于一般旅行。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word01.mp3','帰省')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>年末年始<rt>ねんまつねんし</rt></ruby>は<ruby>帰省<rt>きせい</rt></ruby>する<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>く、<ruby>飛行機<rt>ひこうき</rt></ruby>のチケットがなかなか<ruby>取<rt>と</rt></ruby>れない。</div>
+          <button class="btn-play" onclick="play(this,'sent01_1.mp3','年末年始は帰省する人が多く、飛行機のチケットがなかなか取れない。')">🔊</button>
+        </div>
+        <div class="ex-kana">ねんまつねんしはきせいするひとがおおく、ひこうきのチケットがなかなかとれない。</div>
+        <div class="ex-cn">年末年初回老家的人很多，机票总是订不到。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>夏休み<rt>なつやすみ</rt></ruby>に<ruby>故郷<rt>こきょう</rt></ruby>へ<ruby>帰省<rt>きせい</rt></ruby>して、<ruby>久しぶり<rt>ひさしぶり</rt></ruby>に<ruby>祖父母<rt>そふぼ</rt></ruby>に<ruby>会<rt>あ</rt></ruby>った。</div>
+          <button class="btn-play" onclick="play(this,'sent01_2.mp3','夏休みに故郷へ帰省して、久しぶりに祖父母に会った。')">🔊</button>
+        </div>
+        <div class="ex-kana">なつやすみにこきょうへきせいして、ひさしぶりにそふぼにあった。</div>
+        <div class="ex-cn">暑假回了一趟老家，见到了久违的祖父母。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="1"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 02 譲る -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">2</span>
+        <span class="word"><ruby>譲<rt>ゆず</rt></ruby>る</span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">动词・五段（他动）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">让给；转让；（意见上）让步</div>
+      <div class="hint">用法提示：核心用法①让出座位或转让物品（席を譲る／半額で譲る）②争论中让步（一歩譲る＝退一步说）。让出对象常用「に」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word02.mp3','譲る')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>混<rt>こん</rt></ruby>んでいる<ruby>電車<rt>でんしゃ</rt></ruby>で、<ruby>若<rt>わか</rt></ruby>い<ruby>人<rt>ひと</rt></ruby>が<ruby>席<rt>せき</rt></ruby>を<ruby>譲<rt>ゆず</rt></ruby>ってくれた。</div>
+          <button class="btn-play" onclick="play(this,'sent02_1.mp3','混んでいる電車で、若い人が席を譲ってくれた。')">🔊</button>
+        </div>
+        <div class="ex-kana">こんでいるでんしゃで、わかいひとがせきをゆずってくれた。</div>
+        <div class="ex-cn">在拥挤的电车上，一位年轻人给我让了座。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>値段<rt>ねだん</rt></ruby>の<ruby>交渉<rt>こうしょう</rt></ruby>では、どちらかが<ruby>少<rt>すこ</rt></ruby>し<ruby>譲<rt>ゆず</rt></ruby>らないと<ruby>決<rt>き</rt></ruby>まりません。</div>
+          <button class="btn-play" onclick="play(this,'sent02_2.mp3','値段の交渉では、どちらかが少し譲らないと決まりません。')">🔊</button>
+        </div>
+        <div class="ex-kana">ねだんのこうしょうでは、どちらかがすこしゆずらないときまりません。</div>
+        <div class="ex-cn">价格谈判中，若双方都不稍作让步就谈不成。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="2"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 03 複雑 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">3</span>
+        <span class="word"><ruby>複雑<rt>ふくざつ</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">形容动词（な）／名词</span><span class="badge b-jlpt">N3</span>
+        </span>
+      </div>
+      <div class="meaning">复杂；错综复杂；（心情、表情）复杂难辨</div>
+      <div class="hint">用法提示：既可形容事物结构（複雑な仕組み），也可形容心情、表情（気持ちが複雑）。反义词是「単純（简单）」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word03.mp3','複雑')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp">この<ruby>機械<rt>きかい</rt></ruby>の<ruby>仕組み<rt>しくみ</rt></ruby>は<ruby>複雑<rt>ふくざつ</rt></ruby>で、<ruby>説明書<rt>せつめいしょ</rt></ruby>を<ruby>読<rt>よ</rt></ruby>んでもよくわからない。</div>
+          <button class="btn-play" onclick="play(this,'sent03_1.mp3','この機械の仕組みは複雑で、説明書を読んでもよくわからない。')">🔊</button>
+        </div>
+        <div class="ex-kana">このきかいのしくみはふくざつで、せつめいしょをよんでもよくわからない。</div>
+        <div class="ex-cn">这台机器的结构很复杂，看了说明书也不太明白。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>彼女<rt>かのじょ</rt></ruby>の<ruby>顔<rt>かお</rt></ruby>はどこか<ruby>複雑<rt>ふくざつ</rt></ruby>そうだったので、それ<ruby>以上<rt>いじょう</rt></ruby><ruby>聞<rt>き</rt></ruby>かなかった。</div>
+          <button class="btn-play" onclick="play(this,'sent03_2.mp3','彼女の顔はどこか複雑そうだったので、それ以上聞かなかった。')">🔊</button>
+        </div>
+        <div class="ex-kana">かのじょのかおはどこかふくざつそうだったので、それいじょうきかなかった。</div>
+        <div class="ex-cn">她的表情有些复杂，我便没再追问下去。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="3"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 04 騒ぐ -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">4</span>
+        <span class="word"><ruby>騒<rt>さわ</rt></ruby>ぐ</span>
+        <span class="badges">
+          <span class="badge b-pitch">②</span><span class="badge b-pos">动词・五段（自动）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">吵闹；喧哗；（因小事）慌乱、大惊小怪</div>
+      <div class="hint">用法提示：①具体吵闹（子どもが騒ぐ）②大惊小怪（そんなに騒ぐな）。相关词：「騒音（噪音）」「大騒ぎ（闹翻天）」「騒がしい（嘈杂的）」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word04.mp3','騒ぐ')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>隣<rt>となり</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>で<ruby>夜<rt>よる</rt></ruby><ruby>遅<rt>おそ</rt></ruby>くまで<ruby>騒<rt>さわ</rt></ruby>いでいて、<ruby>眠<rt>ねむ</rt></ruby>れなかった。</div>
+          <button class="btn-play" onclick="play(this,'sent04_1.mp3','隣の部屋で夜遅くまで騒いでいて、眠れなかった。')">🔊</button>
+        </div>
+        <div class="ex-kana">となりのへやでよるおそくまでさわいでいて、ねむれなかった。</div>
+        <div class="ex-cn">隔壁房间吵闹到深夜，我没睡着。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp">ちょっと<ruby>熱<rt>ねつ</rt></ruby>があるだけだから、そんなに<ruby>騒<rt>さわ</rt></ruby>がないで。</div>
+          <button class="btn-play" onclick="play(this,'sent04_2.mp3','ちょっと熱があるだけだから、そんなに騒がないで。')">🔊</button>
+        </div>
+        <div class="ex-kana">ちょっとねつがあるだけだから、そんなにさわがないで。</div>
+        <div class="ex-cn">只是有点发烧而已，别那么大惊小怪。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="4"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 05 契約 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">5</span>
+        <span class="word"><ruby>契約<rt>けいやく</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">名词・サ变</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">合同；契约；签约</div>
+      <div class="hint">用法提示：常见搭配「契約を結ぶ（签订合同）」「契約を更新する（续约）」「契約書（合同书）」「解約（解约）」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word05.mp3','契約')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>新しい<rt>あたらしい</rt></ruby>スマホの<ruby>契約<rt>けいやく</rt></ruby>をしたいのですが、<ruby>必要<rt>ひつよう</rt></ruby>な<ruby>書類<rt>しょるい</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか。</div>
+          <button class="btn-play" onclick="play(this,'sent05_1.mp3','新しいスマホの契約をしたいのですが、必要な書類は何ですか。')">🔊</button>
+        </div>
+        <div class="ex-kana">あたらしいスマホのけいやくをしたいのですが、ひつようなしょるいはなんですか。</div>
+        <div class="ex-cn">我想签一部新手机的合约，需要哪些材料呢？</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>契約<rt>けいやく</rt></ruby><ruby>書<rt>しょ</rt></ruby>にサインする<ruby>前<rt>まえ</rt></ruby>に、<ruby>内容<rt>ないよう</rt></ruby>をよく<ruby>確認<rt>かくにん</rt></ruby>しましょう。</div>
+          <button class="btn-play" onclick="play(this,'sent05_2.mp3','契約書にサインする前に、内容をよく確認しましょう。')">🔊</button>
+        </div>
+        <div class="ex-kana">けいやくしょにサインするまえに、ないようをよくかくにんしましょう。</div>
+        <div class="ex-cn">在合同上签字之前，先仔细确认内容吧。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="5"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 06 既に -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">6</span>
+        <span class="word"><ruby>既<rt>すで</rt></ruby>に</span>
+        <span class="badges">
+          <span class="badge b-pitch">①</span><span class="badge b-pos">副词</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">已经；早已</div>
+      <div class="hint">用法提示：比「もう」书面色彩浓。常与表示完成的词搭配：「すでに終わっている」「すでに知っている」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word06.mp3','既に')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>駅<rt>えき</rt></ruby>に<ruby>着<rt>つ</rt></ruby>いたときには、<ruby>電車<rt>でんしゃ</rt></ruby>はすでに<ruby>出発<rt>しゅっぱつ</rt></ruby>した<ruby>後<rt>あと</rt></ruby>だった。</div>
+          <button class="btn-play" onclick="play(this,'sent06_1.mp3','駅に着いたときには、電車はすでに出発した後だった。')">🔊</button>
+        </div>
+        <div class="ex-kana">えきについたときには、でんしゃはすでにしゅっぱつしたあとだった。</div>
+        <div class="ex-cn">到车站的时候，电车已经开走了。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp">この<ruby>件<rt>けん</rt></ruby>はすでに<ruby>上司<rt>じょうし</rt></ruby>に<ruby>報告<rt>ほうこく</rt></ruby><ruby>済<rt>す</rt></ruby>みなので、ご<ruby>安心<rt>あんしん</rt></ruby>ください。</div>
+          <button class="btn-play" onclick="play(this,'sent06_2.mp3','この件はすでに上司に報告済みなので、ご安心ください。')">🔊</button>
+        </div>
+        <div class="ex-kana">このけんはすでにじょうしにほうこくずみなので、ごあんしんください。</div>
+        <div class="ex-cn">这件事我已向上司汇报完毕，请放心。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="6"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 07 挑む -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">7</span>
+        <span class="word"><ruby>挑<rt>いど</rt></ruby>む</span>
+        <span class="badges">
+          <span class="badge b-pitch">②</span><span class="badge b-pos">动词・五段（他动）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">挑战；向……挑战</div>
+      <div class="hint">用法提示：挑战的对象用助词「に」：「大会に挑む」「記録に挑む」。名词形式是「挑戦（挑战）」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word07.mp3','挑む')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>来月<rt>らいげつ</rt></ruby>、<ruby>初めて<rt>はじめて</rt></ruby>フルマラソンに<ruby>挑<rt>いど</rt></ruby>むことになった。</div>
+          <button class="btn-play" onclick="play(this,'sent07_1.mp3','来月、初めてフルマラソンに挑むことになった。')">🔊</button>
+        </div>
+        <div class="ex-kana">らいげつ、はじめてフルマラソンにいどむことになった。</div>
+        <div class="ex-cn">下个月，我将第一次挑战全程马拉松。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>失敗<rt>しっぱい</rt></ruby>を<ruby>恐<rt>おそ</rt></ruby>れず、<ruby>新しい<rt>あたらしい</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>に<ruby>挑<rt>いど</rt></ruby>んでみた。</div>
+          <button class="btn-play" onclick="play(this,'sent07_2.mp3','失敗を恐れず、新しい料理に挑んでみた。')">🔊</button>
+        </div>
+        <div class="ex-kana">しっぱいをおそれず、あたらしいりょうりにいどんでみた。</div>
+        <div class="ex-cn">不怕失败，试着挑战做了一道新菜。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="7"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 08 正確 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">8</span>
+        <span class="word"><ruby>正確<rt>せいかく</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">形容动词（な）／名词</span><span class="badge b-jlpt">N3</span>
+        </span>
+      </div>
+      <div class="meaning">正确；准确</div>
+      <div class="hint">用法提示：常用搭配「正確な時間」「正確に伝える」。「正確」侧重精确无误，「正しい」侧重对错、正当。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word08.mp3','正確')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>時計<rt>とけい</rt></ruby>が<ruby>止<rt>と</rt></ruby>まっていたため、<ruby>正確<rt>せいかく</rt></ruby>な<ruby>到着<rt>とうちゃく</rt></ruby><ruby>時間<rt>じかん</rt></ruby>はわからなかった。</div>
+          <button class="btn-play" onclick="play(this,'sent08_1.mp3','時計が止まっていたため、正確な到着時間はわからなかった。')">🔊</button>
+        </div>
+        <div class="ex-kana">とけいがとまっていたため、せいかくなとうちゃくじかんはわからなかった。</div>
+        <div class="ex-cn">因为表停了，所以不知道准确的到达时间。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>会議<rt>かいぎ</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby>を<ruby>正確<rt>せいかく</rt></ruby>にメモして、<ruby>後<rt>あと</rt></ruby>で<ruby>上司<rt>じょうし</rt></ruby>に<ruby>共有<rt>きょうゆう</rt></ruby>してください。</div>
+          <button class="btn-play" onclick="play(this,'sent08_2.mp3','会議の内容を正確にメモして、後で上司に共有してください。')">🔊</button>
+        </div>
+        <div class="ex-kana">かいぎのないようをせいかくにメモして、あとでじょうしにきょうゆうしてください。</div>
+        <div class="ex-cn">请把会议内容准确地记下来，之后共享给上司。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="8"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 09 酷い -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">9</span>
+        <span class="word"><ruby>酷<rt>ひど</rt></ruby>い</span>
+        <span class="badges">
+          <span class="badge b-pitch">②</span><span class="badge b-pos">形容词（い）</span><span class="badge b-jlpt">N3</span>
+        </span>
+      </div>
+      <div class="meaning">过分的；残酷的；糟糕的；（程度）严重的</div>
+      <div class="hint">用法提示：常见搭配「ひどい雨」「ひどい目に遭う（吃了苦头）」「ひどい風邪（重感冒）」。口语中直接说「ひどい！」表示"太过分了！"。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word09.mp3','酷い')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>はひどい<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>って、<ruby>雷<rt>かみなり</rt></ruby>も<ruby>鳴<rt>な</rt></ruby>っていた。</div>
+          <button class="btn-play" onclick="play(this,'sent09_1.mp3','昨日の夜はひどい雨が降って、雷も鳴っていた。')">🔊</button>
+        </div>
+        <div class="ex-kana">きのうのよるはひどいあめがふって、かみなりもなっていた。</div>
+        <div class="ex-cn">昨晚雨下得特别大，还打雷了。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>彼<rt>かれ</rt></ruby>がみんなの<ruby>前<rt>まえ</rt></ruby>でわたしの<ruby>秘密<rt>ひみつ</rt></ruby>をばらすなんて、ひどい。</div>
+          <button class="btn-play" onclick="play(this,'sent09_2.mp3','彼がみんなの前でわたしの秘密をばらすなんて、ひどい。')">🔊</button>
+        </div>
+        <div class="ex-kana">かれがみんなのまえでわたしのひみつをばらすなんて、ひどい。</div>
+        <div class="ex-cn">他竟当着大家的面说出我的秘密，太过分了。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="9"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 10 温泉 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">10</span>
+        <span class="word"><ruby>温泉<rt>おんせん</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">名词</span><span class="badge b-jlpt">N3</span>
+        </span>
+      </div>
+      <div class="meaning">温泉</div>
+      <div class="hint">用法提示：搭配「温泉に入る（泡温泉）」「温泉旅館（温泉旅馆）」「日帰り温泉（当日往返温泉）」。冬天泡汤是日本人经典的放松方式。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word10.mp3','温泉')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>寒<rt>さむ</rt></ruby>い<ruby>冬<rt>ふゆ</rt></ruby>こそ、<ruby>温泉<rt>おんせん</rt></ruby>に<ruby>入<rt>はい</rt></ruby>って<ruby>体<rt>からだ</rt></ruby>を<ruby>温<rt>あたた</rt></ruby>めたい。</div>
+          <button class="btn-play" onclick="play(this,'sent10_1.mp3','寒い冬こそ、温泉に入って体を温めたい。')">🔊</button>
+        </div>
+        <div class="ex-kana">さむいふゆこそ、おんせんにはいってからだをあたためたい。</div>
+        <div class="ex-cn">正因为冬天冷，才更想泡温泉暖暖身子。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>週末<rt>しゅうまつ</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby>と<ruby>箱根<rt>はこね</rt></ruby>の<ruby>温泉<rt>おんせん</rt></ruby><ruby>旅館<rt>りょかん</rt></ruby>に<ruby>一泊<rt>いっぱく</rt></ruby>することになった。</div>
+          <button class="btn-play" onclick="play(this,'sent10_2.mp3','週末、友達と箱根の温泉旅館に一泊することになった。')">🔊</button>
+        </div>
+        <div class="ex-kana">しゅうまつ、ともだちとはこねのおんせんりょかんにいっぱくすることになった。</div>
+        <div class="ex-cn">周末决定和朋友在箱根的温泉旅馆住一晚。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="10"><span>已掌握</span></label></div>
+    </section>
+
+  </main>
+
+  <footer>
+    每日一句：メリークリスマス！今日のプレゼントは新しい10個の単語です 🎄<br>
+    学习记录自动保存在本页浏览器缓存中 · 复习巩固 20261225
+  </footer>
+</div>
+
+<script>
+const DAY = '20261225';
+const cache = {};
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){ alert('当前环境不支持语音播放'); }
+}
+function play(btn, file, text){
+  if(!cache[file]) cache[file] = new Audio(file);
+  const a = cache[file];
+  btn.classList.add('playing');
+  const done = () => btn.classList.remove('playing');
+  a.onended = done;
+  a.onerror = () => { done(); speak(text); };
+  a.currentTime = 0;
+  a.play().catch(() => { done(); speak(text); });
+}
+// 顺序播放全部单词
+(function(){
+  const btn = document.getElementById('playAll');
+  let seq = ['word01.mp3','word02.mp3','word03.mp3','word04.mp3','word05.mp3',
+             'word06.mp3','word07.mp3','word08.mp3','word09.mp3','word10.mp3'];
+  let busy = false;
+  btn.addEventListener('click', () => {
+    if(busy){ return; }
+    busy = true; btn.textContent = '⏸ 播放中…';
+    let i = 0;
+    const next = () => {
+      if(i >= seq.length){ busy = false; btn.textContent = '▶ 顺序播放全部单词'; return; }
+      const f = seq[i++];
+      if(!cache[f]) cache[f] = new Audio(f);
+      const a = cache[f];
+      a.onended = next;
+      a.onerror = () => next();
+      a.currentTime = 0;
+      a.play().catch(() => next());
+    };
+    next();
+  });
+})();
+// 学习进度（localStorage 持久化）
+(function(){
+  const boxes = document.querySelectorAll('input[data-w]');
+  const bar = document.getElementById('pBar'), txt = document.getElementById('pText');
+  const key = w => 'learned-' + DAY + '-w' + w;
+  const refresh = () => {
+    let n = 0;
+    boxes.forEach(b => { if(b.checked) n++; });
+    txt.textContent = n + ' / ' + boxes.length;
+    bar.style.width = (n / boxes.length * 100) + '%';
+  };
+  boxes.forEach(b => {
+    const saved = localStorage.getItem(key(b.dataset.w));
+    if(saved === '1') b.checked = true;
+    b.addEventListener('change', () => {
+      localStorage.setItem(key(b.dataset.w), b.checked ? '1' : '0');
+      refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
