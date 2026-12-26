@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>今日日语单词复习 · 2026年12月26日</title>
+<style>
+  :root{
+    --bg1:#eef4fb; --bg2:#e7eef7;
+    --ink:#22303f; --ink2:#5b6b7c;
+    --accent:#2f6fb3; --accent-soft:#e3eefb;
+    --green:#2e8b6d; --green-soft:#e2f2ec;
+    --orange:#c96f2a; --orange-soft:#fbeee0;
+    --purple:#7a5aa8; --purple-soft:#efe8fa;
+    --card:#ffffff; --line:#dde6ee;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo","Microsoft YaHei",sans-serif;
+    background:linear-gradient(160deg,var(--bg1),var(--bg2));
+    color:var(--ink); min-height:100vh; padding:32px 16px 64px;
+  }
+  .wrap{max-width:880px;margin:0 auto;}
+  header.hero{
+    background:linear-gradient(135deg,#245b8e,#3f80b8 60%,#74addd);
+    border-radius:20px; padding:36px 32px; color:#fff; position:relative; overflow:hidden;
+    box-shadow:0 12px 32px rgba(47,111,179,.28); margin-bottom:24px;
+  }
+  header.hero::after{
+    content:"❄ 年末 ❄"; position:absolute; right:22px; top:18px; letter-spacing:6px;
+    font-size:18px; opacity:.5;
+  }
+  header.hero h1{font-size:26px; letter-spacing:1px; margin-bottom:8px;}
+  header.hero .date{font-size:14px; opacity:.92;}
+  header.hero .meta{margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;}
+  .chip{background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.35);
+    padding:5px 12px; border-radius:999px; font-size:12.5px;}
+  .progress-box{margin-top:20px;}
+  .progress-label{font-size:13px; opacity:.95; margin-bottom:8px; display:flex; justify-content:space-between;}
+  .bar{height:10px; background:rgba(255,255,255,.25); border-radius:999px; overflow:hidden;}
+  .bar > i{display:block; height:100%; width:0%; background:#ffe08a; border-radius:999px; transition:width .35s;}
+  .toolbar{display:flex; gap:10px; margin:0 0 22px; flex-wrap:wrap; align-items:center;}
+  button.play-all{
+    background:var(--accent); color:#fff; border:none; padding:10px 18px; border-radius:12px;
+    font-size:14px; cursor:pointer; box-shadow:0 4px 12px rgba(47,111,179,.3); transition:.2s;
+  }
+  button.play-all:hover{transform:translateY(-1px);}
+  .tip{font-size:12.5px; color:var(--ink2);}
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:16px;
+    padding:22px 24px; margin-bottom:18px; box-shadow:0 3px 14px rgba(34,48,63,.06);
+    transition:box-shadow .2s, transform .2s;
+  }
+  .card:hover{box-shadow:0 8px 22px rgba(34,48,63,.12); transform:translateY(-2px);}
+  .card-head{display:flex; align-items:baseline; gap:14px; flex-wrap:wrap;}
+  .num{
+    font-size:13px; font-weight:700; color:#fff; background:var(--accent);
+    width:26px; height:26px; border-radius:8px; display:inline-flex; align-items:center; justify-content:center;
+    flex:none; transform:translateY(2px);
+  }
+  .word{font-size:30px; font-weight:700; letter-spacing:1px;}
+  .word rt{font-weight:400; font-size:13px; color:var(--accent);}
+  .badges{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+  .badge{font-size:12px; padding:3px 10px; border-radius:999px; font-weight:600;}
+  .b-pitch{background:var(--accent-soft); color:var(--accent);}
+  .b-pos{background:var(--green-soft); color:var(--green);}
+  .b-jlpt{background:var(--orange-soft); color:var(--orange);}
+  .meaning{margin-top:10px; font-size:16px; color:var(--ink); font-weight:600;}
+  .hint{margin-top:6px; font-size:13.5px; color:var(--ink2); line-height:1.7;}
+  .btn-play{
+    display:inline-flex; align-items:center; gap:6px; border:1.5px solid var(--accent); color:var(--accent);
+    background:var(--accent-soft); border-radius:999px; padding:4px 12px; font-size:12.5px;
+    cursor:pointer; transition:.2s; flex:none;
+  }
+  .btn-play:hover{background:var(--accent); color:#fff;}
+  .btn-play.playing{background:var(--accent); color:#fff; animation:pulse 1s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.55;}}
+  .word-row{display:flex; align-items:center; gap:12px; margin-top:14px;}
+  .ex{
+    margin-top:14px; padding:14px 16px; background:#f6f9fc; border-radius:12px;
+    border:1px solid #e7eef5;
+  }
+  .ex-top{display:flex; align-items:flex-start; gap:10px;}
+  .ex-jp{font-size:15.5px; line-height:1.9; flex:1;}
+  .ex-jp rt{font-size:11px; color:#7f93a8;}
+  .ex-kana{font-size:12.5px; color:#8ba0b4; margin-top:6px; line-height:1.6;}
+  .ex-cn{font-size:13.5px; color:var(--ink2); margin-top:6px; line-height:1.7;}
+  .ex-cn::before{content:"▶ "; font-size:10px; color:#b8c6d4;}
+  .learned-row{margin-top:16px; padding-top:14px; border-top:1px dashed var(--line);
+    display:flex; align-items:center; gap:10px;}
+  .learned-row label{font-size:13.5px; color:var(--ink2); cursor:pointer; display:flex; align-items:center; gap:8px;}
+  .learned-row input{width:17px; height:17px; accent-color:var(--green); cursor:pointer;}
+  .learned-row input:checked + span{color:var(--green); font-weight:600;}
+  footer{margin-top:34px; text-align:center; font-size:12.5px; color:#8ba0b4; line-height:1.8;}
+  @media (max-width:600px){
+    .word{font-size:24px;}
+    header.hero h1{font-size:21px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <h1>今日日语单词复习 ❄ 年末收尾篇</h1>
+    <div class="date">2026年12月26日（周六）· N3～N2 中级水平 · 共10词</div>
+    <div class="meta">
+      <span class="chip">🔊 配音：ja-JP-NanamiNeural（edge-tts 生成 mp3）</span>
+      <span class="chip">🖱 点击单词/例句旁按钮即可播放</span>
+      <span class="chip">✅ 勾选"已掌握"自动保存进度</span>
+    </div>
+    <div class="progress-box">
+      <div class="progress-label"><span>学习进度</span><span id="pText">0 / 10</span></div>
+      <div class="bar"><i id="pBar"></i></div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button class="play-all" id="playAll">▶ 顺序播放全部单词</button>
+    <span class="tip">提示：若本地 mp3 播放失败，将自动降级为浏览器语音合成朗读</span>
+  </div>
+
+  <main id="cards">
+
+    <!-- 01 振り返る -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">1</span>
+        <span class="word"><ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>る</span>
+        <span class="badges">
+          <span class="badge b-pitch">③</span><span class="badge b-pos">动词・五段</span><span class="badge b-jlpt">N3</span>
+        </span>
+      </div>
+      <div class="meaning">回头（看）；回顾；反思</div>
+      <div class="hint">用法提示：既有"physically 回头看"的意思，也常用来"回顾过去"。「一年を振り返る」「後ろを振り返る」。惯用「振り返れば（回头看的话／回想起来）」常用于总结。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word01.mp3','振り返る')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>一年前<rt>いちねんまえ</rt></ruby>を<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>ると、<ruby>自分<rt>じぶん</rt></ruby>の<ruby>成長<rt>せいちょう</rt></ruby>がよく<ruby>分<rt>わ</rt></ruby>かる。</div>
+          <button class="btn-play" onclick="play(this,'sent01_1.mp3','一年前を振り返ると、自分の成長がよく分かる。')">🔊</button>
+        </div>
+        <div class="ex-kana">いちねんまえをふりかえると、じぶんのせいちょうがよくわかる。</div>
+        <div class="ex-cn">回顾一年前，就能清楚地看到自己的成长。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>後<rt>うし</rt></ruby>ろを<ruby>振<rt>ふ</rt></ruby>り<ruby>返<rt>かえ</rt></ruby>らずに、<ruby>前<rt>まえ</rt></ruby>だけを<ruby>見<rt>み</rt></ruby>て<ruby>進<rt>すす</rt></ruby>もう。</div>
+          <button class="btn-play" onclick="play(this,'sent01_2.mp3','後ろを振り返らずに、前だけを見て進もう。')">🔊</button>
+        </div>
+        <div class="ex-kana">うしろをふりかえらずに、まえだけをみてすすもう。</div>
+        <div class="ex-cn">别回头看后面，只看着前方前进吧。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="1"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 02 受け入れる -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">2</span>
+        <span class="word"><ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れる</span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">动词・一段（他动）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">接受；接纳；采纳（意见、要求、人）</div>
+      <div class="hint">用法提示：与「受け取る（收到实物）」不同，重点在"心理上／制度上接纳"。「意見を受け入れる」「留学生を受け入れる」。反义表达「受け入れがたい（难以接受）」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word02.mp3','受け入れる')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>相手<rt>あいて</rt></ruby>の<ruby>意見<rt>いけん</rt></ruby>を<ruby>素直<rt>すなお</rt></ruby>に<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れることが<ruby>大切<rt>たいせつ</rt></ruby>だ。</div>
+          <button class="btn-play" onclick="play(this,'sent02_1.mp3','相手の意見を素直に受け入れることが大切だ。')">🔊</button>
+        </div>
+        <div class="ex-kana">あいてのいけんをすなおにうけいれることがたいせつだ。</div>
+        <div class="ex-cn">坦率地接受对方的意见很重要。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp">この<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>外国人<rt>がいこくじん</rt></ruby>の<ruby>社員<rt>しゃいん</rt></ruby>を<ruby>積極的<rt>せっきょくてき</rt></ruby>に<ruby>受<rt>う</rt></ruby>け<ruby>入<rt>い</rt></ruby>れている。</div>
+          <button class="btn-play" onclick="play(this,'sent02_2.mp3','この会社は外国人の社員を積極的に受け入れている。')">🔊</button>
+        </div>
+        <div class="ex-kana">このかいしゃはがいこくじんのしゃいんをせっきょくてきにうけいれている。</div>
+        <div class="ex-cn">这家公司积极接纳外籍员工。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="2"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 03 図る -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">3</span>
+        <span class="word"><ruby>図<rt>はか</rt></ruby>る</span>
+        <span class="badges">
+          <span class="badge b-pitch">②</span><span class="badge b-pos">动词・五段（他动）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">谋求；策划；力图（实现某事）</div>
+      <div class="hint">用法提示：书面/商务高频。搭配多为抽象名词：「解決を図る」「効率化を図る」「連携を図る」。注意与同音「測る・計る（测量）」区分，汉字不同意思不同。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word03.mp3','図る')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>問題<rt>もんだい</rt></ruby>の<ruby>早期<rt>そうき</rt></ruby><ruby>解決<rt>かいけつ</rt></ruby>を<ruby>図<rt>はか</rt></ruby>るため、<ruby>関係者<rt>かんけいしゃ</rt></ruby>で<ruby>話<rt>はな</rt></ruby>し<ruby>合<rt>あ</rt></ruby>った。</div>
+          <button class="btn-play" onclick="play(this,'sent03_1.mp3','問題の早期解決を図るため、関係者で話し合った。')">🔊</button>
+        </div>
+        <div class="ex-kana">もんだいのそうきかいけつをはかるため、かんけいしゃではなしあった。</div>
+        <div class="ex-cn">为谋求问题早日解决，相关人员进行了商讨。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>新<rt>あたら</rt></ruby>しいサービスの<ruby>拡大<rt>かくだい</rt></ruby>を<ruby>図<rt>はか</rt></ruby>っている。</div>
+          <button class="btn-play" onclick="play(this,'sent03_2.mp3','会社は新しいサービスの拡大を図っている。')">🔊</button>
+        </div>
+        <div class="ex-kana">かいしゃはあたらしいサービスのかくだいをはかっている。</div>
+        <div class="ex-cn">公司正力图扩大新服务。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="3"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 04 支障 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">4</span>
+        <span class="word"><ruby>支障<rt>ししょう</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">名词</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">障碍；妨碍；故障（对事情顺利进行的阻碍）</div>
+      <div class="hint">用法提示：固定搭配「支障が出る／支障を来す（きたす）／支障がある」。「業務に支障を来す」是职场常说的"影响工作"。多用于书面、正式场合。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word04.mp3','支障')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>工事中<rt>こうじちゅう</rt></ruby>で、<ruby>通行<rt>つうこう</rt></ruby>に<ruby>支障<rt>ししょう</rt></ruby>が<ruby>出<rt>で</rt></ruby>ている。</div>
+          <button class="btn-play" onclick="play(this,'sent04_1.mp3','工事中で、通行に支障が出ている。')">🔊</button>
+        </div>
+        <div class="ex-kana">こうじちゅうで、つうこうにししょうがでている。</div>
+        <div class="ex-cn">由于正在施工，通行受到影响。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>何<rt>なに</rt></ruby>か<ruby>支障<rt>ししょう</rt></ruby>があれば、すぐに<ruby>連絡<rt>れんらく</rt></ruby>してください。</div>
+          <button class="btn-play" onclick="play(this,'sent04_2.mp3','何か支障があれば、すぐに連絡してください。')">🔊</button>
+        </div>
+        <div class="ex-kana">なにかししょうがあれば、すぐにれんらくしてください。</div>
+        <div class="ex-cn">如果有什么妨碍（问题），请马上联系我。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="4"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 05 油断 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">5</span>
+        <span class="word"><ruby>油断<rt>ゆだん</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">名词・サ变</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">疏忽；大意；放松警惕</div>
+      <div class="hint">用法提示：常用「油断する」「油断してはいけない」「油断した隙に（趁大意时）」。谚语「油断大敵（ゆだんたいてき）」＝粗心大意是最大的敌人，考试、面试、运动赛事都常说。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word05.mp3','油断')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>相手<rt>あいて</rt></ruby>が<ruby>弱<rt>よわ</rt></ruby>いからといって、<ruby>油断<rt>ゆだん</rt></ruby>してはいけない。</div>
+          <button class="btn-play" onclick="play(this,'sent05_1.mp3','相手が弱いからといって、油断してはいけない。')">🔊</button>
+        </div>
+        <div class="ex-kana">あいてがよわいからといって、ゆだんしてはいけない。</div>
+        <div class="ex-cn">虽说对手弱，也不能大意。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>油断<rt>ゆだん</rt></ruby>した<ruby>瞬間<rt>しゅんかん</rt></ruby>に、<ruby>事故<rt>じこ</rt></ruby>は<ruby>起<rt>お</rt></ruby>きる。</div>
+          <button class="btn-play" onclick="play(this,'sent05_2.mp3','油断した瞬間に、事故は起きる。')">🔊</button>
+        </div>
+        <div class="ex-kana">ゆだんしたしゅんかんに、じこはおきる。</div>
+        <div class="ex-cn">就在放松警惕的那一瞬间，事故就会发生。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="5"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 06 手本 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">6</span>
+        <span class="word"><ruby>手本<rt>てほん</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">②</span><span class="badge b-pos">名词</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">范本；字帖；榜样、样板</div>
+      <div class="hint">用法提示：两种典型用法：①具体范本「手本を見て書く」；②榜样「～の手本になる／～を手本にする」。与「見本（みほん・样品）」不同，手本偏"可学习的范例"。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word06.mp3','手本')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>彼<rt>かれ</rt></ruby>の<ruby>丁寧<rt>ていねい</rt></ruby>な<ruby>仕事<rt>しごと</rt></ruby>ぶりは、<ruby>新人<rt>しんじん</rt></ruby>のいい<ruby>手本<rt>てほん</rt></ruby>になる。</div>
+          <button class="btn-play" onclick="play(this,'sent06_1.mp3','彼の丁寧な仕事ぶりは、新人のいい手本になる。')">🔊</button>
+        </div>
+        <div class="ex-kana">かれのていねいなしごとぶりは、しんじんのいいてほんになる。</div>
+        <div class="ex-cn">他认真细致的工作态度，成了新人的好榜样。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>書道<rt>しょどう</rt></ruby>の<ruby>先生<rt>せんせい</rt></ruby>の<ruby>字<rt>じ</rt></ruby>を<ruby>手本<rt>てほん</rt></ruby>にして、<ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>重<rt>かさ</rt></ruby>ねた。</div>
+          <button class="btn-play" onclick="play(this,'sent06_2.mp3','書道の先生の字を手本にして、練習を重ねた。')">🔊</button>
+        </div>
+        <div class="ex-kana">しょどうのせんせいのじをてほんにして、れんしゅうをかさねた。</div>
+        <div class="ex-cn">以书法老师的字为范本，反复练习。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="6"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 07 幅広い -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">7</span>
+        <span class="word"><ruby>幅広<rt>はばひろ</rt></ruby>い</span>
+        <span class="badges">
+          <span class="badge b-pitch">④</span><span class="badge b-pos">形容词（い）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">广泛的；幅度宽的；（范围）宽的</div>
+      <div class="hint">用法提示：修饰抽象范围最常用：「幅広い年齢層」「幅広い知識」「幅広い分野」。口语也说「幅広く活躍する（广泛活跃）」。反义「狭い」。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word07.mp3','幅広い')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp">この<ruby>本<rt>ほん</rt></ruby>は、<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>年齢層<rt>ねんれいそう</rt></ruby>に<ruby>読<rt>よ</rt></ruby>まれている。</div>
+          <button class="btn-play" onclick="play(this,'sent07_1.mp3','この本は、幅広い年齢層に読まれている。')">🔊</button>
+        </div>
+        <div class="ex-kana">このほんは、はばひろいねんれいそうによまれている。</div>
+        <div class="ex-cn">这本书受到各个年龄层的广泛阅读。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>彼<rt>かれ</rt></ruby>は<ruby>幅広<rt>はばひろ</rt></ruby>い<ruby>知識<rt>ちしき</rt></ruby>を<ruby>持<rt>も</rt></ruby>っていて、<ruby>話<rt>はなし</rt></ruby>が<ruby>面白<rt>おもしろ</rt></ruby>い。</div>
+          <button class="btn-play" onclick="play(this,'sent07_2.mp3','彼は幅広い知識を持っていて、話が面白い。')">🔊</button>
+        </div>
+        <div class="ex-kana">かれははばひろいちしきをもっていて、はなしがおもしろい。</div>
+        <div class="ex-cn">他知识面很广，聊起天来很有意思。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="7"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 08 微妙 -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">8</span>
+        <span class="word"><ruby>微妙<rt>びみょう</rt></ruby></span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">形容动词（な）</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">微妙的；（口语）说不太好的、有点悬的</div>
+      <div class="hint">用法提示：本义"细微难辨"，如「微妙な違い」。现代口语里大量表示"不好说／不太理想"，如「味は微妙」「予定は微妙」，语气委婉，不直接否定。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word08.mp3','微妙')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>明日<rt>あした</rt></ruby>の<ruby>天気<rt>てんき</rt></ruby>は<ruby>微妙<rt>びみょう</rt></ruby>だから、<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>って<ruby>行<rt>い</rt></ruby>ったほうがいい。</div>
+          <button class="btn-play" onclick="play(this,'sent08_1.mp3','明日の天気は微妙だから、傘を持って行ったほうがいい。')">🔊</button>
+        </div>
+        <div class="ex-kana">あしたのてんきはびみょうだから、かさをもっていったほうがいい。</div>
+        <div class="ex-cn">明天的天气有点说不准，最好带把伞。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>二人<rt>ふたり</rt></ruby>の<ruby>関係<rt>かんけい</rt></ruby>は、<ruby>今<rt>いま</rt></ruby>はちょっと<ruby>微妙<rt>びみょう</rt></ruby>だ。</div>
+          <button class="btn-play" onclick="play(this,'sent08_2.mp3','二人の関係は、今はちょっと微妙だ。')">🔊</button>
+        </div>
+        <div class="ex-kana">ふたりのかんけいは、いまはちょっとびみょうだ。</div>
+        <div class="ex-cn">两人的关系现在有点微妙。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="8"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 09 かえって -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">9</span>
+        <span class="word">かえって</span>
+        <span class="badges">
+          <span class="badge b-pitch">①</span><span class="badge b-pos">副词</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">反而；倒不如说；结果适得其反</div>
+      <div class="hint">用法提示：表示"本以为会好，结果正相反"。「薬を飲んだら、かえって具合が悪くなった」。常与「～せいで／～すぎると／～より」搭配，是 N2 阅读常见逻辑词。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word09.mp3','かえって')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>薬<rt>くすり</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みすぎると、かえって<ruby>体<rt>からだ</rt></ruby>に<ruby>悪<rt>わる</rt></ruby>いことがある。</div>
+          <button class="btn-play" onclick="play(this,'sent09_1.mp3','薬を飲みすぎると、かえって体に悪いことがある。')">🔊</button>
+        </div>
+        <div class="ex-kana">くすりをのみすぎると、かえってからだにわるいことがある。</div>
+        <div class="ex-cn">药吃多了，反而有时对身体不好。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>急<rt>いそ</rt></ruby>いだせいで、かえって<ruby>遅<rt>おく</rt></ruby>れてしまった。</div>
+          <button class="btn-play" onclick="play(this,'sent09_2.mp3','急いだせいで、かえって遅れてしまった。')">🔊</button>
+        </div>
+        <div class="ex-kana">いそいだせいで、かえっておくれてしまった。</div>
+        <div class="ex-cn">因为赶时间，反而迟到了。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="9"><span>已掌握</span></label></div>
+    </section>
+
+    <!-- 10 次第に -->
+    <section class="card">
+      <div class="card-head">
+        <span class="num">10</span>
+        <span class="word"><ruby>次第<rt>しだい</rt></ruby>に</span>
+        <span class="badges">
+          <span class="badge b-pitch">⓪</span><span class="badge b-pos">副词</span><span class="badge b-jlpt">N2</span>
+        </span>
+      </div>
+      <div class="meaning">逐渐；渐渐（随时间一点点变化）</div>
+      <div class="hint">用法提示：强调"逐步、不知不觉地变化"，比「だんだん」更书面。「次第に～てきた」表示变化的积累。注意与「～次第（一……就……）」「次第です（取决于……）」的不同用法。</div>
+      <div class="word-row"><button class="btn-play" onclick="play(this,'word10.mp3','次第に')">🔊 单词</button></div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>練習<rt>れんしゅう</rt></ruby>を<ruby>続<rt>つづ</rt></ruby>けるうちに、<ruby>次第<rt>しだい</rt></ruby>に<ruby>自信<rt>じしん</rt></ruby>がついてきた。</div>
+          <button class="btn-play" onclick="play(this,'sent10_1.mp3','練習を続けるうちに、次第に自信がついてきた。')">🔊</button>
+        </div>
+        <div class="ex-kana">れんしゅうをつづけるうちに、しだいにじしんがついてきた。</div>
+        <div class="ex-cn">在持续练习的过程中，渐渐有了自信。</div>
+      </div>
+      <div class="ex">
+        <div class="ex-top">
+          <div class="ex-jp"><ruby>夜<rt>よ</rt></ruby>が<ruby>明<rt>あ</rt></ruby>けて、<ruby>空<rt>そら</rt></ruby>が<ruby>次第<rt>しだい</rt></ruby>に<ruby>明<rt>あか</rt></ruby>るくなってきた。</div>
+          <button class="btn-play" onclick="play(this,'sent10_2.mp3','夜が明けて、空が次第に明るくなってきた。')">🔊</button>
+        </div>
+        <div class="ex-kana">よがあけて、そらがしだいにあかるくなってきた。</div>
+        <div class="ex-cn">天亮了，天空渐渐亮了起来。</div>
+      </div>
+      <div class="learned-row"><label><input type="checkbox" data-w="10"><span>已掌握</span></label></div>
+    </section>
+
+  </main>
+
+  <footer>
+    每日一句：一年の終わりに、学んだことをゆっくり振り返ってみましょう ❄<br>
+    学习记录自动保存在本页浏览器缓存中 · 复习巩固 20261226
+  </footer>
+</div>
+
+<script>
+const DAY = '20261226';
+const cache = {};
+function speak(text){
+  try{
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ja-JP'; u.rate = 0.85;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(u);
+  }catch(e){ alert('当前环境不支持语音播放'); }
+}
+function play(btn, file, text){
+  if(!cache[file]) cache[file] = new Audio(file);
+  const a = cache[file];
+  btn.classList.add('playing');
+  const done = () => btn.classList.remove('playing');
+  a.onended = done;
+  a.onerror = () => { done(); speak(text); };
+  a.currentTime = 0;
+  a.play().catch(() => { done(); speak(text); });
+}
+// 顺序播放全部单词
+(function(){
+  const btn = document.getElementById('playAll');
+  let seq = ['word01.mp3','word02.mp3','word03.mp3','word04.mp3','word05.mp3',
+             'word06.mp3','word07.mp3','word08.mp3','word09.mp3','word10.mp3'];
+  let busy = false;
+  btn.addEventListener('click', () => {
+    if(busy){ return; }
+    busy = true; btn.textContent = '⏸ 播放中…';
+    let i = 0;
+    const next = () => {
+      if(i >= seq.length){ busy = false; btn.textContent = '▶ 顺序播放全部单词'; return; }
+      const f = seq[i++];
+      if(!cache[f]) cache[f] = new Audio(f);
+      const a = cache[f];
+      a.onended = next;
+      a.onerror = () => next();
+      a.currentTime = 0;
+      a.play().catch(() => next());
+    };
+    next();
+  });
+})();
+// 学习进度（localStorage 持久化）
+(function(){
+  const boxes = document.querySelectorAll('input[data-w]');
+  const bar = document.getElementById('pBar'), txt = document.getElementById('pText');
+  const key = w => 'learned-' + DAY + '-w' + w;
+  const refresh = () => {
+    let n = 0;
+    boxes.forEach(b => { if(b.checked) n++; });
+    txt.textContent = n + ' / ' + boxes.length;
+    bar.style.width = (n / boxes.length * 100) + '%';
+  };
+  boxes.forEach(b => {
+    const saved = localStorage.getItem(key(b.dataset.w));
+    if(saved === '1') b.checked = true;
+    b.addEventListener('change', () => {
+      localStorage.setItem(key(b.dataset.w), b.checked ? '1' : '0');
+      refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
